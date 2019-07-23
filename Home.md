@@ -7,4 +7,4 @@ Welcome to the ArchitectCore wiki!
         return $this->collection->map(function ($recipe) use ($request) {
             return (new RecipeTransformer($recipe))->toArray($request);
         });
-    }```
+    }`
