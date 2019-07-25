@@ -1,1 +1,1 @@
-[www.syntesy.io](http://syntesy.io/)
+[http://syntesy.io](http://syntesy.io/)
