@@ -5,9 +5,9 @@ php artisan architect:widget-create [Nombre del widget]
 ### Configurar los campos de un widget
 
 Los archivos de los widgets se encuentran dentro de la carpeta **widgets/** a la raiz del proyecto.
-Solo se trata de editar la variable $fields :
 
-`
+Solo se trata de editar la variable $fields :
+```
 <?php
 
 namespace Widgets\MyWidget;
@@ -53,4 +53,43 @@ class MyWidget extends Widget implements WidgetInterface
 }
 
 ?>
-`
+```
+
+### Custom widget con ReactJS
+
+Por defecto la commanda (php artisan architect:widget-create) crea un componente React con el codigo parecido : 
+
+```
+import React, { Component } from 'react';
+import ReactDOM from 'react-dom';
+
+export default class MyWidget extends Component {
+    render() {
+        return (
+            <div className="container">
+                <div className="row justify-content-center">
+                    <div className="col-md-8">
+                        <div className="card">
+                            <div className="card-header">Example Component</div>
+
+                            <div className="card-body">
+                                Im an example!
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+}
+
+if (document.getElementById('MyWidget')) {
+    ReactDOM.render(<MyWidget />, document.getElementById('MyWidget'));
+}
+```
+
+Luego este componente se compila usando **npm run watch**.
+
+### Los assets de los widgets
+
+Npm run watch compila los archivos de los widgets dentro de la carpeta **public/widgets/**.
