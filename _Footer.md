@@ -1,1 +1,1 @@
-[http://syntesy.io](http://syntesy.io/)
+Architect by Syntesy Digital | [http://syntesy.io](http://syntesy.io/) | BCN
