@@ -92,4 +92,8 @@ Luego este componente se compila usando **npm run watch**.
 
 ### Los assets de los widgets
 
-Npm run watch compila los archivos de los widgets dentro de la carpeta **public/widgets/**.
+"npm run watch" compila los archivos de los widgets dentro de la carpeta **public/widgets/**.
+
+### Borrar un widget
+
+php artisan architect:widget-delete [Nombre del widget]
