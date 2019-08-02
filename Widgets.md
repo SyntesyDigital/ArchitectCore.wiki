@@ -168,6 +168,33 @@ Para ello hay creados unos helpers disponibles en ArchitectFront.
 - get_link_url
 - get_link_title
 
+### Acceder a la información del contenido
+
+Desde el widget es posible tener acceso al contenido de la siguiente manera : 
+
+````
+$content->getFieldValue('title')
+````
+Ejemplo de una cabecera:
+
+```
+<section id="story-intro" class="about-intro {{$field['settings']['htmlClass'] or ''}}">
+  <div class="container">
+    <div class="row story-title">
+      <div class="col-xs-12 col-md-12">
+        <h1>{{$content->getFieldValue('title')}}</h1>
+      </div>
+    </div>
+    <div class="row story-description">
+      <div class="col-xs-12 col-md-12">
+        {!! $content->getFieldValue('description') !!}
+      </div>
+    </div>
+  </div>
+</section>
+
+```
+
 ### Custom widget con ReactJS
 
 Por defecto la commanda (php artisan architect:widget-create) crea un componente React con el codigo parecido : 
