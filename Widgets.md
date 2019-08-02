@@ -10,15 +10,15 @@ Solo se trata de editar la variable $fields :
 ```
 <?php
 
-namespace Widgets\MyWidget;
+namespace Widgets\{name};
 
 use Modules\Architect\Widgets\Widget;
 use Modules\Architect\Widgets\WidgetInterface;
 
-class MyWidget extends Widget implements WidgetInterface
+class {name} extends Widget implements WidgetInterface
 {
     /*
-     *  Type of the widget
+     *  Type of the widget. 'widget' or 'widget-list'
      */
     public $type = 'widget';
 
@@ -30,30 +30,97 @@ class MyWidget extends Widget implements WidgetInterface
     /*
      *  Widget name
      */
-    public $name = 'MyWidget';
+    public $name = '{name}';
 
     /*
-     *  Widget react
+     *  Widget react when $type == 'widget-list'
      */
-    public $widget = 'MyWidget';
+    public $widget = '{name}';
+
+    /*
+    *   Widget component. Constant only when not list type
+    */
+    public $component = 'CommonWidget';
+
+
+    /*
+    * Fields of the widget.
+    */
+    public $fields = [
+        //'title' => 'Modules\Architect\Fields\Types\Text',
+        //'subtitle' => 'Modules\Architect\Fields\Types\Text',
+        //'image' => 'Modules\Architect\Fields\Types\Image',
+        //'link' => 'Modules\Architect\Fields\Types\Link',
+        //'url' => 'Modules\Architect\Fields\Types\Url',
+        //'contents' => 'Modules\Architect\Fields\Types\Contents'
+    ];
+
+    /*
+    *   Widget rules for validation purpose
+    */
+    public $rules = [
+        'required'
+    ];
+
+    /*
+    *   Hidden at Architect Moal. Useful when only a subwidget of a list.
+    *   Or when disabled for developement.
+    */
+    public $hidden = false;
 
     /*
      *  Widget activated settings
      */
     public $settings = [
         'htmlId',
-        'htmlClass'
+        'htmlClass',
+        //'cropsAllowed',
+        //'typologyAllowed',
+        //'height',
+        //'itemsPerPage'
     ];
 
-    public $fields = [
-        'image' => 'Modules\Architect\Fields\Types\Image',
-        'title' => 'Modules\Architect\Fields\Types\Text',
-        'subtitle' => 'Modules\Architect\Fields\Types\Text'
+    /*
+    * Default settings merged initially
+    */
+    public $defaultSettings = [
+      //'typologyAllowed' => 1
     ];
 }
 
 ?>
+
 ```
+### Widgets basicos
+
+Son los widgets que contienen fields basicos con configuración.
+Se indica con 
+
+```
+public $type = 'widget';
+```
+
+Y indicar el widget no es neceario. 
+```
+public $widget = '{name}';
+```
+
+Para el blade.php se puede acceder a la información directamente con el $field.
+Y se puede usar los partials para incluir directamente el field segun su tipo : 
+
+```
+@include('front::partials.fields.'.$field['fields'][0]['type'],
+            [
+              "field" => $field['fields'][0],
+              "settings" => $settings,
+              "div" => false
+            ]
+          )
+```
+
+
+
+
 
 ### Custom widget con ReactJS
 
