@@ -118,9 +118,49 @@ Y se puede usar los partials para incluir directamente el field segun su tipo :
           )
 ```
 
+### Widgets de tipo lista
 
+Es un widget compuesto por una lista de Widgets. 
+Primero es necesario indicar el widget que lo va a componer. 
+Por ejemplo podemos crear un widget con nombre "Item" que contiene dos fields, title y image.
 
+Ahora podemos crear un nuevo widget con nombre "ListItems" que se define :
 
+Es de tipo lista : 
+```
+public $type = 'widget-list';
+```
+Se compone con el widget con nombre Item
+```
+public $widget = 'Item';
+```
+
+Para un widget de tipo lista no es necesario indicar los fields. 
+
+A nivel del blade se puede acceder a la información de la siguiente forma : 
+
+```
+@foreach($field['value'] as $index => $widget)
+  {{-- Loading images in background --}}
+  <div id="preload">
+    <img src="{{get_image_url($widget['fields'][0])}}" />
+  </div>
+@endforeach
+
+```
+
+La variable $widget se comporta como un widget basico, asi que es posible recorrer sus fields de la misma forma que un widget basico.
+
+### Helpers 
+
+A veces es interesante recuperar la información directamente de un field, sin necesidad del partial. 
+Para ello hay creados unos helpers disponibles en ArchitectFront.
+
+/Front/Helpers/fields.php
+
+- get_image_url
+- get_link_url
+- get_link_title
 
 ### Custom widget con ReactJS
 
