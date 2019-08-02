@@ -151,6 +151,12 @@ A nivel del blade se puede acceder a la información de la siguiente forma :
 
 La variable $widget se comporta como un widget basico, asi que es posible recorrer sus fields de la misma forma que un widget basico.
 
+A veces interesa que el que widget basico no aparezca como opción en la modal del Page Builder, para ello se puede ocultar : 
+
+```
+public $hidden = true;
+```
+
 ### Helpers 
 
 A veces es interesante recuperar la información directamente de un field, sin necesidad del partial. 
